@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El macaron de las fotos tontas</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbe1e6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐞</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mariquita" viewBox="0 0 40 40">
+      <circle cx="20" cy="9" r="6" fill="#141012"/>
+      <ellipse cx="20" cy="23" rx="14" ry="15" fill="#e3262e"/>
+      <path d="M20 8 V38" stroke="#141012" stroke-width="1.6"/>
+      <circle cx="13" cy="18" r="3" fill="#141012"/>
+      <circle cx="27" cy="18" r="3" fill="#141012"/>
+      <circle cx="12" cy="28" r="2.6" fill="#141012"/>
+      <circle cx="28" cy="28" r="2.6" fill="#141012"/>
+      <circle cx="20" cy="33" r="1.8" fill="#141012"/>
+    </symbol>
+  </svg>
+
+  <header class="cabecera">
+    <h1>El macaron de las fotos tontas</h1>
+    <p class="subtitulo">Cada clic, una foto tonta tuya</p>
+    <button id="sonido" class="sonido" type="button" aria-pressed="true" aria-label="Sonido">🔊</button>
+  </header>
+
+  <main class="escenario">
+    <figure id="polaroid" class="polaroid vacia" aria-live="polite">
+      <div class="marco">
+        <img id="foto" alt="">
+        <p class="pista">Pulsa el macaron<br>👇</p>
+      </div>
+      <figcaption>
+        <span id="frase" class="frase"></span>
+        <span id="tontometro" class="tontometro"></span>
+      </figcaption>
+    </figure>
+
+    <div class="mando">
+      <button id="macaron" class="macaron" type="button" aria-label="Pulsar el macaron para ver otra foto">
+        <span class="tapa arriba"><svg class="mariquita-top" aria-hidden="true"><use href="#mariquita"/></svg></span>
+        <span class="relleno"></span>
+        <span class="tapa abajo"></span>
+        <span id="bocadillo" class="bocadillo" aria-hidden="true">¡clic!</span>
+      </button>
+
+      <div class="progreso">
+        <div class="barra"><span id="barra"></span></div>
+        <p><span id="contador">0 de 40</span> fotos tontas desbloqueadas</p>
+      </div>
+
+      <button id="abrir-coleccion" class="boton" type="button">Ver mi colección</button>
+      <p id="clics" class="clics"></p>
+    </div>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <dialog id="coleccion" class="coleccion">
+    <div class="hoja">
+      <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+      <h2>Mi colección</h2>
+      <p id="coleccion-resumen" class="coleccion-resumen"></p>
+      <div id="rejilla" class="rejilla"></div>
+    </div>
+  </dialog>
+
+  <script src="fotos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
